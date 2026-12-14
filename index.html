@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FastFood Express</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Fast<span class="text-red">Food</span></a>
+      <ul class="nav-links">
+        <li><a href="#hero">Bosh sahifa</a></li>
+        <li><a href="#promotions">Aksiyalar</a></li>
+        <li><a href="#constructor">Konstruktor</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#menu">Menyu</a></li>
+      </ul>
+      <button class="cart-btn" onclick="toggleModal(true)">
+        🛒 Savatcha
+        <span id="cartBadge" class="cart-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="badge badge-yellow">⚡ Tezkor yetkazib berish</span>
+          <h1>Eng Mazali Burger va Lavashlar!</h1>
+          <p>O'zingiz xohlagandek ingredientlar bilan tayyorlang va maxsus aksiyalardan bahramand bo'ling.</p>
+          <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="#menu" class="btn btn-yellow">Menyuni ko'rish</a>
+            <a href="#constructor" class="btn btn-outline" style="color: #fff; border-color: #fff;">O'z burgeringni yig'!</a>
+          </div>
+        </div>
+        <div class="text-center hero-img">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Burger">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promotions -->
+  <section id="promotions" class="promotions">
+    <div class="container">
+      <div class="section-title text-center">
+        <h2>🔥 Qaynoq Aksiyalar</h2>
+        <p>Chegirmalar va sovg'alardan unumli foydalaning</p>
+      </div>
+
+      <div class="promo-grid">
+        <div class="promo-card promo-red">
+          <div>
+            <span class="badge badge-yellow">MASHHUR AKSIYA!</span>
+            <h3>4 ta Lavash = 1.5L Kola TEKIN!</h3>
+            <p>Savatchangizga 4 ta lavash qo'shing va 1.5L Coca-Cola sovg'aga ega bo'ling!</p>
+          </div>
+          <a href="#menu" class="btn btn-yellow" style="margin-top: 20px; width: fit-content;">Buyurtma berish 🚀</a>
+        </div>
+
+        <div class="promo-card promo-dark">
+          <div>
+            <span class="badge badge-red">TUNGI CHEGIRMA</span>
+            <h3>22:00 dan so'ng 15% Chegirma!</h3>
+            <p>Tungi vaqtda barcha burger va lavashlar uchun arzonlashtirilgan narxlar.</p>
+          </div>
+          <span class="text-yellow" style="margin-top: 20px; font-weight: 700;">⏰ Har kuni 22:00 - 04:00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Constructor -->
+  <section id="constructor" class="constructor">
+    <div class="container">
+      <div class="section-title text-center">
+        <h2>🛠 "Build Your Burger" Konstruktor</h2>
+        <p>O'zingiz xohlagan ingrediyentlarni tanlang</p>
+      </div>
+
+      <div class="constructor-grid">
+        <div class="options-box">
+          <div class="option-group">
+            <label>1. Non/Xamir turi:</label>
+            <div class="tags-flex">
+              <label class="custom-tag">
+                <input type="radio" name="bun" value="5000" checked onclick="calcCustom()"> Klassik Kunjutli (5,000 so'm)
+              </label>
+              <label class="custom-tag">
+                <input type="radio" name="bun" value="8000" onclick="calcCustom()"> Pishloqli Non (8,000 so'm)
+              </label>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label>2. Go'sht / Kotlet turi:</label>
+            <div class="tags-flex">
+              <label class="custom-tag">
+                <input type="radio" name="meat" value="18000" checked onclick="calcCustom()"> Mol go'shti (18,000 so'm)
+              </label>
+              <label class="custom-tag">
+                <input type="radio" name="meat" value="15000" onclick="calcCustom()"> Tovuq falesi (15,000 so'm)
+              </label>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label>3. Qo'shimchalar (Topinglar):</label>
+            <div class="tags-flex">
+              <label class="custom-tag">
+                <input type="checkbox" class="topping" value="4000" onclick="calcCustom()"> + Pishloq (4,000)
+              </label>
+              <label class="custom-tag">
+                <input type="checkbox" class="topping" value="3000" onclick="calcCustom()"> + Jalapeno (3,000)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <h3>Sizning Maxsus Taomingiz</h3>
+          <div class="price-row">
+            <span>Kaloriya:</span>
+            <span id="customCal" class="text-yellow">550 kcal</span>
+          </div>
+          <div class="price-row">
+            <span>Umumiy Narxi:</span>
+            <span id="customPrice" class="text-yellow">23,000 so'm</span>
+          </div>
+          <button class="btn btn-yellow" onclick="addCustomToCart()">Savatchaga qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fast Quiz -->
+  <section id="quiz" class="quiz-section">
+    <div class="container">
+      <div class="section-title text-center">
+        <h2>❓ Fast-Food Quiz</h2>
+        <p>3 ta savolga javob bering va mos taomni toping</p>
+      </div>
+
+      <div class="quiz-card">
+        <div id="qStep1">
+          <h3>1. Ochlik darajangiz qanday?</h3>
+          <div class="quiz-btns">
+            <button class="btn btn-outline" onclick="nextQuiz(1, 'heavy')">Juda ochman, katta taom kerak!</button>
+            <button class="btn btn-outline" onclick="nextQuiz(1, 'light')">Yengil tamaddi qilsam bo'ldi.</button>
+          </div>
+        </div>
+
+        <div id="qStep2" style="display: none;">
+          <h3>2. Qaysi ta'mni afzal ko'rasiz?</h3>
+          <div class="quiz-btns">
+            <button class="btn btn-outline" onclick="nextQuiz(2, 'spicy')">Achchiq va o'tkir (Spicy)</button>
+            <button class="btn btn-outline" onclick="nextQuiz(2, 'cheesy')">Pishloqli (Cheesy)</button>
+          </div>
+        </div>
+
+        <div id="qResult" style="display: none;">
+          <h3>Tavsiya qilamiz:</h3>
+          <h2 id="qTitle" class="text-red" style="margin: 10px 0;">--</h2>
+          <button class="btn btn-red" onclick="resetQuiz()">Qayta yechish</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <div class="section-title text-center">
+        <h2>🍕 Bizning Menyu</h2>
+        <p>Barcha saralangan taomlarimiz</p>
+      </div>
+
+      <div class="filter-btns">
+        <button class="btn btn-red" onclick="filterMenu('all')">Barchasi</button>
+        <button class="btn btn-outline" onclick="filterMenu('burger')">Burgerlar</button>
+        <button class="btn btn-outline" onclick="filterMenu('lavash')">Lavashlar</button>
+        <button class="btn btn-outline" onclick="filterMenu('drink')">Ichimliklar</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Stamp Card -->
+  <section class="stamp-section">
+    <div class="container text-center">
+      <h2>7-Burger TEKIN! 🎁</h2>
+      <p>6 ta xariddan so'ng 7-burger sizga mutlaqo tekin beriladi!</p>
+      <div class="stamp-flex" style="max-width: 400px; margin: 20px auto 0;">
+        <div class="stamp-box active">✓</div>
+        <div class="stamp-box active">✓</div>
+        <div class="stamp-box active">✓</div>
+        <div class="stamp-box active">✓</div>
+        <div class="stamp-box">5</div>
+        <div class="stamp-box">6</div>
+        <div class="stamp-box" style="border-color: var(--secondary-yellow); color: var(--secondary-yellow);">🎁</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🛒 Savatcha</h3>
+        <button onclick="toggleModal(false)" style="background: none; border:none; color: #fff; font-size: 1.5rem; cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="promoAlert" class="promo-alert">
+          Aksiya: Yana <b id="needCount">4</b> ta lavash qo'shing va <b>1.5L Kola TEKIN</b> oling!
+        </div>
+        <div id="cartItems"></div>
+        <div style="display: flex; justify-content: space-between; margin-top: 20px; font-weight: 700; font-size: 1.2rem;">
+          <span>Jami:</span>
+          <span id="totalPrice" class="text-red">0 so'm</span>
+        </div>
+      </div>
+      <div style="padding: 20px; text-align: right; background-color: var(--light-bg);">
+        <button class="btn btn-yellow" onclick="alert('Buyurtma qabul qilindi!')">Buyurtma berish 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
