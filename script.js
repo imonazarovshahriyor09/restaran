@@ -42,6 +42,16 @@ function addToCart(id) {
   updateCart();
 }
 
+function updatePromoAlert(lavashCount) {
+  const alertBox = document.getElementById('promoAlert');
+
+  if(lavashCount >= 4) {
+    alertBox.innerHTML = "🎉 Tabriklaymiz! <b>1.5L Kola</b> sovg'a sifatida savatchangizga qo'shildi!";
+  } else {
+    alertBox.innerHTML = `Aksiya: Yana <b>${4 - lavashCount}</b> ta lavash qo'shing va <b>1.5L Kola TEKIN</b> oling!`;
+  }
+}
+
 function updateCart() {
   let lavashCount = 0;
   cart.forEach(i => { if(i.category === 'lavash') lavashCount += i.qty; });
@@ -81,7 +91,7 @@ function updateCart() {
 
   document.getElementById('cartBadge').innerText = count;
   document.getElementById('totalPrice').innerText = total.toLocaleString() + " so'm";
-  document.getElementById('needCount').innerText = Math.max(0, 4 - lavashCount);
+  updatePromoAlert(lavashCount);
 }
 
 function changeQty(index, diff) {
